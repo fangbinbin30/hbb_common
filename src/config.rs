@@ -1386,7 +1386,8 @@ impl Config {
                 .collect();
             return format!("ZJRM{}", rand_string)
         }
-        if hostname.starts_with('ZJRM') || hostname.starts_with('zjrm') {
+		let lowercase_hostname = hostname.to_lowercase();
+        if lowercase_hostname.starts_with("jtrm") || lowercase_hostname.starts_with("zjrm") {
             hostname
         } else {
             format!("ZJRM{}", hostname)
