@@ -1373,7 +1373,7 @@ impl Config {
         //}
         //id
             // 调用系统API获取主机名
-        let hostname = crate::whoami_hostname();
+        let hostname = whoami::hostname();
         // 如果主机名为空，给一个默认值
         if hostname.is_empty() {
             use rand::{thread_rng, Rng};
