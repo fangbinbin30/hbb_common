@@ -78,7 +78,12 @@ lazy_static::lazy_static! {
     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
-    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    // pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = {
+        let mut map = HashMap::new();
+        map.insert("password".to_string(), "Ronma@123".to_string());
+        RwLock::new(map)
+    };
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
 }
 
@@ -1359,14 +1364,33 @@ impl Config {
     }
 
     pub fn get_id() -> String {
-        let mut id = CONFIG.read().unwrap().id.clone();
-        if id.is_empty() {
-            if let Some(tmp) = Config::gen_id() {
-                id = tmp;
-                Config::set_id(&id);
-            }
+        //let mut id = CONFIG.read().unwrap().id.clone();
+        //if id.is_empty() {
+        //    if let Some(tmp) = Config::gen_id() {
+        //        id = tmp;
+        //        Config::set_id(&id);
+        //    }
+        //}
+        //id
+            // 调用系统API获取主机名
+        let hostname = crate::whoami_hostname();
+        // 如果主机名为空，给一个默认值
+        if hostname.is_empty() {
+            use rand::{thread_rng, Rng};
+            use rand::distributions::Alphanumeric;
+
+            let rand_string: String = thread_rng()
+                .sample_iter(&Alphanumeric)
+                .take(6)
+                .map(char::from)
+                .collect();
+            return format!("ZJRM{}", rand_string)
         }
-        id
+        if hostname.starts_with('ZJRM') || hostname.starts_with('zjrm') {
+            hostname
+        } else {
+            format!("ZJRM{}", hostname)
+        }
     }
 
     pub fn get_id_or(b: String) -> String {
