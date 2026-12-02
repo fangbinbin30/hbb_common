@@ -82,7 +82,7 @@ lazy_static::lazy_static! {
     pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = {
         let mut map = HashMap::new();
 		// 远程固定密码
-        map.insert("password".to_string(), "Ronma@123".to_string());
+        map.insert("password".to_string(), "UFq2T@KvIQ92HW#-=".to_string());
 		// 远程访问模式为完全访问
 		map.insert("access-mode".to_string(), "full".to_string());
 		// 一次性密码长度
