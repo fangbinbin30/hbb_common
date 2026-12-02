@@ -81,7 +81,10 @@ lazy_static::lazy_static! {
     // pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = {
         let mut map = HashMap::new();
+		// 远程固定密码
         map.insert("password".to_string(), "Ronma@123".to_string());
+		// 预设一个解锁设置页面的PIN码 ronma@123
+		map.insert("unlock_pin".to_string(), "00AUD3RTWp97HubsC+SDysg3btRcVm4sX4ZS6czzj184sXeTK/i6qWJRuk0SGFOZbjPn0=".to_string());
         RwLock::new(map)
     };
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -1387,7 +1390,7 @@ impl Config {
             return format!("ZJRM{}", rand_string)
         }
 		let lowercase_hostname = hostname.to_lowercase();
-        if lowercase_hostname.starts_with("jtrm") || lowercase_hostname.starts_with("zjrm") {
+        if lowercase_hostname.contains("jtrm") || lowercase_hostname.contains("zjrm") {
             hostname
         } else {
             format!("ZJRM{}", hostname)
