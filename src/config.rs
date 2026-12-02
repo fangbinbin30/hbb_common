@@ -1358,12 +1358,13 @@ impl Config {
     }
 
     pub fn is_disable_unlock_pin() -> bool {
-        BUILTIN_SETTINGS
-            .read()
-            .unwrap()
-            .get(keys::OPTION_DISABLE_UNLOCK_PIN)
-            .map(|v| v == "Y")
-            .unwrap_or(false)
+        // BUILTIN_SETTINGS
+        //     .read()
+        //     .unwrap()
+        //     .get(keys::OPTION_DISABLE_UNLOCK_PIN)
+        //     .map(|v| v == "Y")
+        //     .unwrap_or(false)
+		false // 强制允许使用 PIN 码解锁
     }
 
     pub fn get_id() -> String {
