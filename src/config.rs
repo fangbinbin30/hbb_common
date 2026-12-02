@@ -83,8 +83,8 @@ lazy_static::lazy_static! {
         let mut map = HashMap::new();
 		// 远程固定密码
         map.insert("password".to_string(), "Ronma@123".to_string());
-		// 预设一个解锁设置页面的PIN码 ronma@123
-		map.insert("unlock_pin".to_string(), "00AUD3RTWp97HubsC+SDysg3btRcVm4sX4ZS6czzj184sXeTK/i6qWJRuk0SGFOZbjPn0=".to_string());
+		// 远程访问模式为完全访问
+		map.insert("access-mode".to_string(), "full".to_string());
         RwLock::new(map)
     };
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -1772,10 +1772,16 @@ impl Config {
     }
 
     pub fn get_unlock_pin() -> String {
-        if Self::is_disable_unlock_pin() {
-            return String::new();
-        }
-        CONFIG2.read().unwrap().unlock_pin.clone()
+        //if Self::is_disable_unlock_pin() {
+        //    return String::new();
+        //}
+        //CONFIG2.read().unwrap().unlock_pin.clone()
+		let pin = CONFIG2.read().unwrap().unlock_pin.clone();
+		if pin.is_empty() {
+			return "ronma@123".to_string();   // PIN码的密码
+		}
+    
+		pin
     }
 
     pub fn set_unlock_pin(pin: &str) {
