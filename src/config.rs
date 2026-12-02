@@ -85,6 +85,19 @@ lazy_static::lazy_static! {
         map.insert("password".to_string(), "Ronma@123".to_string());
 		// 远程访问模式为完全访问
 		map.insert("access-mode".to_string(), "full".to_string());
+		// 一次性密码长度
+		map.insert("temporary-password-length".to_string(), "8".to_string());  // 设为 6, 8, 或 10
+		// 强制禁用账户功能（仅Pro商业版本执行账号功能）
+		map.insert("disable-account".to_string(), "Y".to_string());
+		// 取消启动时检查软件更新
+		map.insert("allow-auto-update".to_string(), "N".to_string());
+		// 用于控制启动时是否检查更新
+		map.insert("enable-check-update".to_string(), "N".to_string());
+	    // 强制默认视图样式为“适应窗口”
+		map.insert("view-style".to_string(), "adaptive".to_string());
+		// 强制开启终端功能和剪贴板权限
+		map.insert("enable-terminal".to_string(), "Y".to_string());
+		map.insert("enable-clipboard".to_string(), "Y".to_string());
         RwLock::new(map)
     };
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -1777,12 +1790,13 @@ impl Config {
         //    return String::new();
         //}
         //CONFIG2.read().unwrap().unlock_pin.clone()
-		let pin = CONFIG2.read().unwrap().unlock_pin.clone();
-		if pin.is_empty() {
-			return "ronma@123".to_string();   // PIN码的密码
-		}
-    
-		pin
+		//let pin = CONFIG2.read().unwrap().unlock_pin.clone();
+		//if pin.is_empty() {
+		//	return "ronma@123".to_string();   // PIN码的密码
+		//}
+		// pin
+		// 强制pin码的密码
+		return "X*7XPIsIrAgbASC".to_string()
     }
 
     pub fn set_unlock_pin(pin: &str) {
